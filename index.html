@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#151714">
-  <title>СтройПрофи — строительство и ремонт под ключ</title>
+  <title>СКАСТРОЙ — строительство и ремонт под ключ</title>
   <meta name="description" content="Строительство, ремонт и инженерные работы под ключ. Бесплатный выезд специалиста и смета.">
 
+  <link rel="stylesheet" href="vendor/intl-tel-input/css/intlTelInput.css">
   <style>
     :root {
       --dark: #151714;
@@ -223,7 +224,7 @@
       inset: 0;
       background:
         linear-gradient(90deg, rgba(15,17,14,.96) 0%, rgba(15,17,14,.78) 45%, rgba(15,17,14,.18) 100%),
-        url("https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=2000&q=85") center / cover;
+        url("images/hero.jpg") center / cover;
     }
 
     .hero-content {
@@ -549,6 +550,8 @@
       margin-top: 18px;
     }
 
+    .contact-details > a { justify-self: start; max-width: 100%; overflow-wrap: anywhere; }
+
     .contact-details {
       margin-top: 32px;
       display: grid;
@@ -710,7 +713,34 @@
         transform: none;
       }
     }
+    .works-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 24px; }
+    .work-card { padding: clamp(24px, 4vw, 40px); background: var(--dark-soft); border: 1px solid var(--line); border-top: 3px solid var(--accent); }
+    .work-card h3 { margin: 16px 0; font-size: 28px; line-height: 1.2; }
+    .work-card p, .work-card li { color: var(--muted); }
+    .work-card ul { padding-left: 20px; margin-top: 24px; }
+    .work-card li + li { margin-top: 10px; }
+    .work-card li::marker { color: var(--accent); }
+    @media (max-width: 900px) {
+      .nav-inner { flex-wrap: wrap; padding-block: 12px; gap: 14px; }
+      .nav-links { display: flex; order: 4; width: 100%; flex-wrap: wrap; gap: 12px 22px; }
+    }
+    .phone-field { min-width: 0; }
+    .phone-field .iti { display: block; width: 100%; color: var(--dark); --iti-border-color: #8d9e75; --iti-dropdown-bg: #f7f7f2; --iti-dialcode-color: #52613f; }
+    .phone-field input::placeholder { color: rgba(21,23,20,.32); opacity: 1; }
+    .phone-field .iti__dropdown-content { z-index: 20; max-width: min(430px, calc(100vw - 48px)); }
+    .phone-field .iti__country-list { max-height: 240px; }
+    .phone-field .iti__search-input { padding: 12px 32px !important; background: #fff; }
+    .phone-field .iti__selected-country { border-radius: 3px 0 0 3px; }
+    .phone-field .iti__selected-country:focus-visible { outline: 2px solid var(--dark); outline-offset: -3px; }
+    .phone-hint, .phone-error { display: block; margin-top: 6px; font-size: 12px; line-height: 1.4; }
+    .phone-hint { color: #44552e; }
+    .phone-error { color: #822b1e; }
+    .phone-error:empty { display: none; }
+    .phone-field input[aria-invalid="true"] { border-color: #822b1e; }
   </style>
+  <script src="vendor/intl-tel-input/js/intlTelInput.js" defer></script>
+  <script src="vendor/intl-tel-input/js/utils-local.js" defer></script>
+  <script src="phone.js" defer></script>
 </head>
 
 <body>
@@ -720,7 +750,7 @@
       <div class="topbar-links">
         <a href="#services">Услуги</a>
         <a href="#about">О компании</a>
-        <a href="#projects">Проекты</a>
+        <a href="#projects">Наши работы</a>
       </div>
       <span>Работаем ежедневно</span>
     </div>
@@ -728,20 +758,20 @@
 
   <header class="site-header" id="siteHeader">
     <div class="container nav-inner">
-      <a class="brand" href="#" aria-label="СтройПрофи — на главную">
+      <a class="brand" href="#" aria-label="СКАСТРОЙ — на главную">
         <span class="brand-mark">С</span>
-        <span>СТРОЙПРОФИ<small>СТРОИТЕЛЬНАЯ КОМПАНИЯ</small></span>
+        <span>СКАСТРОЙ<small>СТРОИТЕЛЬНАЯ КОМПАНИЯ</small></span>
       </a>
 
       <nav class="nav-links" aria-label="Основная навигация">
         <a href="#services">Направления</a>
         <a href="#about">О нас</a>
         <a href="#steps">Как работаем</a>
-        <a href="#projects">Работы</a>
+        <a href="#projects">Наши работы</a>
       </nav>
 
       <!-- Замените номер телефона на свой в ссылке и тексте -->
-      <a class="phone" href="tel:+78005553535">8 800 555-35-35</a>
+      <a class="phone" href="tel:+79037712413">+7 (903) 771-24-13</a>
       <a class="button" href="#contact">Оставить заявку</a>
     </div>
   </header>
@@ -831,7 +861,7 @@
         <div class="about-image reveal">
           <!-- Замените адрес фото на своё, например: images/team.jpg -->
           <img
-            src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80"
+            src="images/team.jpg"
             alt="Строительная площадка и команда специалистов">
           <div class="image-label">Работаем<br>на результат</div>
         </div>
@@ -843,8 +873,8 @@
           <p>Перед началом фиксируем объём работ, сроки и стоимость. На объекте есть ответственный специалист, который держит вас в курсе хода работ.</p>
 
           <div class="stats">
-            <div class="stat"><strong>10+</strong><span>лет опыта команды</span></div>
-            <div class="stat"><strong>250+</strong><span>выполненных объектов</span></div>
+            <div class="stat"><strong>2025</strong><span>Год основания · Москва</span></div>
+            <div class="stat"><strong>20+</strong><span>выполненных объектов</span></div>
             <div class="stat"><strong>1</strong><span>ответственный подрядчик</span></div>
           </div>
         </div>
@@ -889,43 +919,34 @@
     <section id="projects">
       <div class="container">
         <div class="section-head reveal">
-          <div>
-            <span class="eyebrow">Портфолио</span>
-            <h2>Работы и объекты</h2>
-          </div>
-          <p class="section-intro">Здесь можно разместить фотографии ваших объектов и кратко описать выполненные работы.</p>
+          <div><span class="eyebrow">Портфолио</span><h2>Наши работы</h2></div>
+          <p class="section-intro">Инженерные коммуникации и отделка жилых и промышленных объектов.</p>
         </div>
-
-        <div class="portfolio-grid">
-          <!-- Замените ссылки на свои фото, например: images/project-1.jpg -->
-          <article class="project reveal">
-            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1100&q=80" alt="Современный загородный дом">
-            <div class="project-caption"><small>Строительство</small><strong>Загородный дом</strong></div>
+        <div class="works-grid">
+          <!-- Для добавления объекта скопируйте article.work-card и измените город, название и список работ. -->
+          <article class="work-card reveal">
+            <span class="eyebrow">Москва</span>
+            <h3>ЖК «Детали»</h3>
+            <p>Комплекс работ по монтажу инженерных коммуникаций и внутренней отделке.</p>
+            <ul>
+              <li>Монтаж водоснабжения и канализации</li>
+              <li>Монтаж отопления, вентиляции и кондиционирования</li>
+              <li>Внутренняя отделка мест общего пользования</li>
+              <li>Электромонтажные работы</li>
+            </ul>
           </article>
-
-          <article class="project reveal">
-            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80" alt="Интерьер после отделки">
-            <div class="project-caption"><small>Отделка</small><strong>Квартира под ключ</strong></div>
-          </article>
-
-          <article class="project reveal">
-            <img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=900&q=80" alt="Санузел после ремонта">
-            <div class="project-caption"><small>Сантехника</small><strong>Санузел</strong></div>
-          </article>
-
-          <article class="project reveal">
-            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80" alt="Готовое жилое пространство">
-            <div class="project-caption"><small>Комплексный ремонт</small><strong>Жилое пространство</strong></div>
-          </article>
-
-          <article class="project reveal">
-            <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80" alt="Архитектурный проект здания">
-            <div class="project-caption"><small>Проектирование</small><strong>Коммерческий объект</strong></div>
+          <article class="work-card reveal">
+            <span class="eyebrow">Пермь</span>
+            <h3>Новый корпус ОДК-СТАР</h3>
+            <ul>
+              <li>Устройство стяжки пола</li>
+              <li>Укладка плитки</li>
+              <li>Монтаж потолков «Армстронг»</li>
+            </ul>
           </article>
         </div>
       </div>
     </section>
-
     <section class="contact" id="contact">
       <div class="container contact-grid">
         <div class="reveal">
@@ -935,19 +956,18 @@
 
           <div class="contact-details">
             <!-- Замените телефон, почту и город на свои -->
-            <a href="tel:+78005553535">8 800 555-35-35</a>
-            <a href="mailto:info@stroyprofi.ru">info@stroyprofi.ru</a>
-            <span>Ваш город и область</span>
+            <a href="tel:+79037712413">+7 (903) 771-24-13</a>
+            <a href="mailto:skastroi@bk.ru">skastroi@bk.ru</a>
           </div>
         </div>
 
-        <!-- Форма демонстрационная: подключите почту, CRM или сервер для отправки заявок -->
-        <form class="contact-form reveal" onsubmit="event.preventDefault(); alert('Спасибо! Форма пока демонстрационная — подключите отправку заявок.');">
-          <input type="text" name="name" placeholder="Ваше имя" required>
-          <input type="tel" name="phone" placeholder="Телефон для связи" required>
-          <textarea name="message" placeholder="Какие работы вас интересуют?"></textarea>
+        <!-- Заявки отправляются через Formspree. -->
+        <form class="contact-form reveal" action="https://formspree.io/f/maejnqya" method="POST">
+          <input type="text" name="name" autocomplete="name" aria-label="Ваше имя" placeholder="Ваше имя" required>
+          <div class="phone-field"><input id="contact-phone" type="tel" name="phone_display" autocomplete="tel" inputmode="tel" maxlength="16" aria-label="Телефон для связи" aria-describedby="phone-hint phone-error" placeholder="9123456789" required><span id="phone-hint" class="phone-hint">Выберите страну или введите международный код через +.</span><span id="phone-error" class="phone-error" aria-live="polite"></span></div>
+          <textarea name="message" aria-label="Описание работ" placeholder="Какие работы вас интересуют?"></textarea>
           <button class="button" type="submit">Отправить заявку</button>
-          <span class="form-note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</span>
+          <span class="form-note">Отправляя заявку, вы передаёте указанные данные для связи по заказу через сервис Formspree. <a href="privacy.html" style="text-decoration: underline; text-underline-offset: 3px;">Как работает форма.</a></span>
         </form>
       </div>
     </section>
@@ -957,9 +977,9 @@
     <div class="container footer-inner">
       <a class="brand" href="#">
         <span class="brand-mark">С</span>
-        <span>СТРОЙПРОФИ<small>СТРОИТЕЛЬНАЯ КОМПАНИЯ</small></span>
+        <span>СКАСТРОЙ<small>СТРОИТЕЛЬНАЯ КОМПАНИЯ</small></span>
       </a>
-      <span>© 2026 СтройПрофи. Информация на сайте носит ознакомительный характер.</span>
+      <span>© 2026 ООО «СКАСТРОЙ». Информация на сайте носит ознакомительный характер.</span>
       <a href="#contact">Связаться</a>
     </div>
   </footer>
@@ -967,14 +987,14 @@
   <script>
     // ФОТО ДЛЯ КАРТОЧЕК РАБОТ
     const servicePhotos = [
-      "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80",
-      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80",
-      "https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=900&q=80",
-      "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80",
-      "https://images.unsplash.com/photo-1631545806609-7b8d77c6ec70?auto=format&fit=crop&w=900&q=80",
-      "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=900&q=80",
-      "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80",
-      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80"
+      "images/service-construction.jpg",
+      "images/service-finishing.jpg",
+      "images/service-plumbing.jpg",
+      "images/service-heating.jpg",
+      "images/hvac-technician.jpg",
+      "images/service-electrical.jpg",
+      "images/service-demolition.jpg",
+      "images/service-renovation.jpg"
     ];
 
     document.querySelectorAll(".service-card").forEach((card, index) => {
